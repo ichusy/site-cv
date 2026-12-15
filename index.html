@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elyah Meirov · CS Student @ Warwick</title>
+<meta name="description" content="Digital resume of Elyah Meirov, Computer Science student at the University of Warwick.">
+<link rel="canonical" href="https://elyahmeirov.com/">
+<meta property="og:title" content="Elyah Meirov · CS Student @ Warwick">
+<meta property="og:description" content="Digital resume of Elyah Meirov, Computer Science student at the University of Warwick.">
+<meta property="og:url" content="https://elyahmeirov.com/">
+<meta property="og:image" content="https://elyahmeirov.com/assets/avatar.jpg">
+<meta name="theme-color" content="#FBF8F1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231D4ED8'/><text x='16' y='23' font-family='Arial Black,Arial' font-weight='900' font-size='18' text-anchor='middle' fill='%23FFC53D'>E</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF8F1; --bg2:#F3EEE2; --ink:#0E1630; --ink2:#4A5170; --line:#E2DCCB;
+  --blue:#1D4ED8; --blue-d:#1238A8; --blue-l:#DCE6FF;
+  --yellow:#FFC53D; --orange:#FF7A1A;
+  --display:'Bungee', 'Arial Black', sans-serif;
+  --sans:'Inter Tight', system-ui, -apple-system, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+  --r:20px; --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
+.hero,.marquee-clip{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--yellow);color:var(--ink)}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.02em;color:var(--ink2)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+
+/* progress + nav */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--yellow),var(--orange));z-index:60}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s,transform .4s}
+nav.scrolled{background:rgba(251,248,241,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--display);font-size:1.05rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;border-radius:3px;background:var(--orange);display:inline-block;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.links{display:flex;gap:4px;list-style:none}
+.links a{font-family:var(--mono);font-size:.8rem;text-decoration:none;padding:8px 12px;border-radius:999px;color:var(--ink2);transition:color .2s,background .2s}
+.links a:hover,.links a.active{color:var(--ink);background:var(--bg2)}
+.links a.active{color:var(--blue)}
+.nav-cv{font-weight:700;font-size:.85rem;text-decoration:none;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;transition:background .2s}
+.nav-cv:hover{background:var(--blue)}
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;transition:transform .3s,opacity .3s}
+
+/* hero */
+.hero{min-height:100svh;padding-top:96px;padding-bottom:40px;position:relative;display:flex;flex-direction:column;justify-content:safe center}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:-1}
+.b1{width:420px;height:420px;background:var(--blue-l);top:8%;left:-120px;animation:float 14s ease-in-out infinite}
+.b2{width:300px;height:300px;background:#FFE3B0;bottom:6%;right:-60px;animation:float 11s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(40px,-30px) scale(1.08)}}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.meta{display:flex;flex-direction:column;gap:2px;margin-bottom:22px}
+.meta b{color:var(--blue);font-weight:500}
+.hero-grid>*{min-width:0}
+.hero-left{container-type:inline-size}
+h1.name{font-family:var(--display);font-weight:400;font-size:min(23cqi,15rem);line-height:.86;letter-spacing:-.02em;color:var(--ink)}
+h1.name .line{display:block;overflow:hidden;padding-bottom:.04em;white-space:nowrap}
+h1.name .ch{display:inline-block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.9,.25,1.15) forwards}
+h1.name .line:nth-child(2) .ch{color:var(--blue)}
+@keyframes rise{to{transform:none}}
+h1.name .ch:hover{color:var(--orange);transition:color .15s}
+.id{display:flex;align-items:center;gap:16px;margin-top:28px;opacity:0;animation:fade .8s 1.1s forwards}
+.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--blue),0 8px 20px -8px rgba(29,78,216,.6)}
+.id h2{font-size:clamp(1.15rem,2vw,1.5rem);font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.id h2 span{color:var(--blue)}
+.id p{margin-top:2px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;opacity:0;animation:fade .8s 1.3s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;text-decoration:none;padding:14px 22px;border-radius:999px;border:2px solid var(--ink);transition:transform .25s cubic-bezier(.2,.9,.3,1.3),background .2s,color .2s,box-shadow .25s;cursor:pointer;font-family:var(--sans)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.btn.primary:hover{box-shadow:7px 7px 0 var(--ink);transform:translate(-3px,-3px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--yellow);border-color:var(--ink)}
+.btn svg{width:18px;height:18px}
+
+/* maze card */
+.robot-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.robot-grid>*{min-width:0}
+.robot-text p+p{margin-top:18px}
+.robot-text p:not(.lead){color:var(--ink2)}
+.robot-text b{color:var(--blue)}
+.howto{list-style:none;margin-top:28px;display:grid;gap:10px;font-size:.82rem}
+.howto li{display:flex;gap:12px;padding:12px 16px;background:#fff;border:2px solid var(--ink);border-radius:14px}
+.howto li b{min-width:64px;color:var(--orange)}
+.maze-card{background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:8px 8px 0 var(--ink);overflow:hidden;position:relative;max-width:560px;width:100%;justify-self:center}
+@keyframes pop{from{opacity:0;transform:scale(.9) rotate(-2deg)}to{opacity:1;transform:none}}
+.maze-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--bg2)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink)}
+.dots i:nth-child(1){background:var(--orange)}.dots i:nth-child(2){background:var(--yellow)}.dots i:nth-child(3){background:var(--blue)}
+#maze{display:block;width:100%;aspect-ratio:1/1;background:#fff;touch-action:none}
+.maze-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:2px solid var(--ink);flex-wrap:wrap}
+.maze-foot .status{min-height:1.2em}
+.mbtn{font-family:var(--mono);font-size:.75rem;font-weight:700;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;transition:transform .2s, background .2s}
+.mbtn:hover{transform:translateY(-2px);background:var(--orange)}
+.pad{display:none;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,44px);gap:6px;justify-content:center;padding:12px;border-top:2px solid var(--ink);background:var(--bg2)}
+.pad.on{display:grid}
+.pad button{border:2px solid var(--ink);background:#fff;border-radius:10px;font-size:1.1rem;cursor:pointer;font-weight:700;color:var(--ink);touch-action:manipulation}
+.pad button:active{background:var(--yellow)}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.win{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(251,248,241,.94);text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.win.on{opacity:1;pointer-events:auto}
+.win strong{font-family:var(--display);font-size:2rem;color:var(--blue)}
+.scroll-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:fade .8s 2s forwards}
+.scroll-hint i{width:2px;height:34px;background:linear-gradient(var(--ink),transparent);animation:drip 1.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* marquee */
+.marquee{background:var(--blue);color:#fff;border-block:2px solid var(--ink);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:30px -10px 0;position:relative;z-index:2}
+.track{display:flex;gap:40px;width:max-content;animation:scroll 32s linear infinite;font-family:var(--display);font-size:clamp(1.2rem,2.4vw,1.9rem);white-space:nowrap}
+.track span{display:flex;align-items:center;gap:40px}
+.track b{color:var(--yellow);font-weight:400}
+.track em{width:14px;height:14px;background:var(--orange);border-radius:4px;display:inline-block;transform:rotate(45deg)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(80px,12vw,150px) 0 0}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(30px,5vw,56px);flex-wrap:wrap}
+.sec-head .mono{color:var(--orange);font-weight:700}
+.sec-head h2{font-size:clamp(2.3rem,6vw,4.6rem);font-weight:900;letter-spacing:-.04em;line-height:1}
+.sec-head h2 span{color:var(--blue)}
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.lead{font-size:clamp(1.3rem,2.3vw,1.85rem);line-height:1.4;font-weight:500;letter-spacing:-.015em}
+.lead mark{background:linear-gradient(transparent 60%,var(--yellow) 60%);color:inherit;padding:0 2px}
+.about-text p+p{margin-top:18px}
+.about-text p:not(.lead){color:var(--ink2)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:22px 20px;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),box-shadow .3s}
+.stat:hover{transform:translate(-4px,-4px) rotate(-1deg);box-shadow:6px 6px 0 var(--ink)}
+.stat:nth-child(1){background:var(--blue);color:#fff}
+.stat:nth-child(1) .mono{color:#C9D7FF}
+.stat:nth-child(4){background:var(--yellow)}
+.stat:nth-child(4) .mono{color:var(--ink)}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,4vw,3rem);line-height:1}
+.stat .mono{display:block;margin-top:8px;line-height:1.4}
+
+/* education */
+.edu{display:grid;gap:18px}
+.edu-card{display:grid;grid-template-columns:180px 1fr auto;gap:24px;align-items:start;background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:clamp(22px,3vw,34px);position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),box-shadow .35s}
+.edu-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(14,22,48,.4)}
+.edu-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--blue);transform:scaleY(0);transform-origin:top;transition:transform .5s}
+.edu-card:hover::before{transform:scaleY(1)}
+.edu-card:nth-child(2)::before{background:var(--orange)}
+.edu-card:nth-child(3)::before{background:var(--yellow)}
+.edu-card h3{font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.edu-card .deg{font-weight:600;color:var(--blue);margin-top:4px}
+.edu-card ul{list-style:none;margin-top:12px;color:var(--ink2);display:grid;gap:4px}
+.edu-card li::before{content:"→ ";color:var(--orange);font-weight:700}
+.tag{font-family:var(--mono);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--bg2);border:1.5px solid var(--ink);padding:4px 10px;border-radius:999px;white-space:nowrap;align-self:start}
+.tag.now{background:var(--yellow)}
+.grades{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.grade{font-family:var(--mono);font-size:.78rem;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.grade b{color:var(--blue)}
+.grade.top{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grade.top b{color:var(--yellow)}
+
+/* experience tabs */
+.exp{display:grid;grid-template-columns:260px 1fr;gap:clamp(20px,4vw,50px)}
+.tablist{display:flex;flex-direction:column;position:relative;border-left:2px solid var(--line)}
+.tab{font-family:var(--mono);font-size:.85rem;text-align:left;background:none;border:0;padding:14px 18px;cursor:pointer;color:var(--ink2);transition:color .2s,background .2s;border-radius:0 12px 12px 0}
+.tab:hover{color:var(--ink);background:var(--bg2)}
+.tab[aria-selected="true"]{color:var(--blue);font-weight:700}
+.indicator{position:absolute;left:-2px;width:3px;background:var(--orange);border-radius:3px;transition:top .45s cubic-bezier(.2,.9,.3,1.2),height .45s}
+.panel{display:none}
+.panel.on{display:block;animation:panelIn .55s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes panelIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.panel h3{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.panel h3 span{color:var(--blue)}
+.panel .when{margin:10px 0 22px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.panel ul{list-style:none;display:grid;gap:14px}
+.panel li{display:grid;grid-template-columns:28px 1fr;color:var(--ink2)}
+.panel li::before{content:"";width:10px;height:10px;margin-top:9px;border-radius:3px;background:var(--yellow);border:1.5px solid var(--ink);transform:rotate(45deg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{font-family:var(--mono);font-size:.74rem;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--blue-l);color:var(--blue-d)}
+.clients{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.clients span{font-size:.85rem;font-weight:600;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;background:#fff;transition:transform .2s,background .2s}
+.clients span:hover{transform:rotate(-3deg) scale(1.05);background:var(--yellow)}
+
+/* leadership */
+.lead-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:clamp(22px,3vw,32px);transition:transform .35s cubic-bezier(.2,.9,.3,1.2),box-shadow .35s;position:relative;overflow:hidden}
+.card:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
+.card h3{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:10px 0 10px}
+.card p,.card li{color:var(--ink2)}
+.card ul{list-style:none;display:grid;gap:8px}
+.card li::before{content:"→ ";color:var(--orange);font-weight:700}
+.card.big{grid-column:span 7;background:var(--blue);color:#fff}
+.card.big h3{font-size:clamp(1.6rem,3vw,2.3rem)}
+.card.big p,.card.big li,.card.big .mono{color:#D8E2FF}
+.card.big li::before{color:var(--yellow)}
+.card.big .bignum{position:absolute;right:-10px;bottom:-40px;font-family:var(--display);font-size:11rem;color:rgba(255,255,255,.08);line-height:1;pointer-events:none}
+.col5{grid-column:span 5;display:grid;gap:18px}
+.card.y{background:var(--yellow)}
+.card.y p,.card.y .mono{color:var(--ink)}
+.card.span4{grid-column:span 4}
+.card .emoji{font-size:1.8rem}
+.drum{cursor:pointer}
+.drum.hit{animation:hit .35s}
+@keyframes hit{25%{transform:scale(1.04) rotate(2deg)}50%{transform:scale(.98) rotate(-2deg)}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill{border-top:2px solid var(--ink);padding-top:18px}
+.skill h3{font-size:1.1rem;font-weight:800;margin:6px 0 14px}
+.skill .chips{margin-top:0}
+.lang{display:grid;gap:12px}
+.lang div{display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:12px;font-weight:600;font-size:.95rem}
+.bar{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden;border:1.5px solid var(--ink)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--orange));border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .bar i{width:var(--w)}
+
+/* contact */
+.contact{margin-top:clamp(80px,12vw,150px);background:var(--ink);color:var(--bg);border-radius:clamp(24px,4vw,40px) clamp(24px,4vw,40px) 0 0;padding:clamp(60px,10vw,120px) 0 40px;position:relative;overflow:hidden}
+.contact .mono{color:#8E97B8}
+.contact h2{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,9vw,8rem);line-height:.9;letter-spacing:-.02em;margin:18px 0 30px}
+.contact h2 span{color:var(--yellow)}
+.contact .sub{color:#B9C0DA;max-width:560px;font-size:1.1rem}
+.mail{display:inline-block;margin-top:36px;font-size:clamp(1.2rem,3.2vw,2.4rem);font-weight:800;letter-spacing:-.02em;text-decoration:none;border-bottom:3px solid var(--orange);padding-bottom:4px;transition:color .2s}
+.mail:hover{color:var(--yellow)}
+.socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.socials a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;border:2px solid #3A4469;border-radius:999px;padding:12px 20px;transition:background .2s,border-color .2s,transform .25s}
+.socials a:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-3px)}
+.socials svg{width:18px;height:18px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:clamp(60px,10vw,110px);padding-top:24px;border-top:1px solid #2A3355}
+.contact .ring{position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:60px solid var(--blue);opacity:.35;animation:float 12s ease-in-out infinite}
+
+/* responsive */
+@media (max-width:980px){
+  .about-grid,.exp,.robot-grid{grid-template-columns:1fr}
+  .tablist{flex-direction:row;overflow-x:auto;border-left:0;border-bottom:2px solid var(--line);scrollbar-width:none}
+  .tablist::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap;border-radius:12px 12px 0 0}
+  .indicator{display:none}
+  .tab[aria-selected="true"]{box-shadow:inset 0 -3px 0 var(--orange)}
+  .card.big,.col5,.card.span4{grid-column:span 12}
+  .skills{grid-template-columns:1fr}
+  .edu-card{grid-template-columns:1fr}
+  .edu-card .tag{justify-self:start}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .burger{display:block}
+  .nav-cv{display:none}
+  .links{position:fixed;inset:68px 0 auto 0;flex-direction:column;background:var(--bg);padding:16px var(--pad) 26px;border-bottom:2px solid var(--ink);transform:translateY(-130%);transition:transform .45s cubic-bezier(.2,.9,.3,1.1)}
+  .links.open{transform:none}
+  .links a{font-size:1.1rem;padding:12px 4px;display:block}
+  .burger.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.x span:nth-child(2){opacity:0}
+  .burger.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  nav{background:rgba(251,248,241,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .scroll-hint{display:none}
+  .hero{padding-top:90px}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><i></i>E.MEIROV</a>
+    <ul class="links" id="links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#education">education</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#leadership">leadership</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#robot">play</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+    <a class="nav-cv" href="assets/Elyah-Meirov-CV.pdf" download>Download CV ↓</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="meta mono">
+        <span>digital_resume</span>
+        <span>location: <b>Coventry, UK</b></span>
+        <span>last_updated: <b id="updated">25/11/2026</b></span>
+      </div>
+      <h1 class="name" aria-label="Elyah Meirov">
+        <span class="line" data-split>ELYAH</span>
+        <span class="line" data-split>MEIROV</span>
+      </h1>
+      <div class="id">
+        <img class="avatar" src="assets/avatar.jpg" alt="Portrait of Elyah Meirov" width="64" height="64">
+        <div>
+          <h2>CS Student <span>@ Warwick</span></h2>
+          <p class="mono">BSc Computer Science · 2026 – 2029</p>
+        </div>
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href="assets/Elyah-Meirov-CV.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+          Download CV
+        </a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+  </div>
+  <div class="scroll-hint mono"><span>scroll</span><i></i></div>
+</header>
+
+<div class="marquee-clip"><div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>JAVA <em></em> PYTHON <em></em> <b>WARWICK CS</b> <em></em> 9 CLIENT WEBSITES <em></em> <b>MATHS 98%</b> <em></em> CANSAT <em></em> FR · EN · HE · NL <em></em></span>
+    <span>JAVA <em></em> PYTHON <em></em> <b>WARWICK CS</b> <em></em> 9 CLIENT WEBSITES <em></em> <b>MATHS 98%</b> <em></em> CANSAT <em></em> FR · EN · HE · NL <em></em></span>
+  </div>
+</div></div>
+
+<main>
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="mono">01 / about_me</span><h2>Hello, I'm <span>Elyah.</span></h2></div>
+    <div class="about-grid">
+      <div class="about-text reveal d1">
+        <p class="lead">I'm a first-year Computer Science student at the <mark>University of Warwick</mark>, with a strong background in mathematics and a taste for building things that people actually use.</p>
+        <p>I grew up in Brussels, where I completed the advanced mathematics track at Athénée Ganenou with 98% in mathematics, while also attending a weekly preparation course for the École polytechnique entrance examination at ULB.</p>
+        <p>In summer 2026, I designed and delivered websites for nine local businesses, from medical practices to a bookstore and a brunch restaurant. Today I'm deepening my foundations in programming, functional programming and finance at Warwick.</p>
+        <p>Outside the classroom, I've been a youth leader with Habonim Dror, a competitive swimmer, a trail runner and the drummer of my school band.</p>
+      </div>
+      <div class="stats">
+        <div class="stat reveal d1"><b data-count="98" data-suffix="%">0%</b><span class="mono">mathematics, highest level offered</span></div>
+        <div class="stat reveal d2"><b data-count="9">0</b><span class="mono">websites built for real clients</span></div>
+        <div class="stat reveal d2"><b data-count="20" data-suffix="+">0</b><span class="mono">children led as a youth leader</span></div>
+        <div class="stat reveal d3"><b data-count="4">0</b><span class="mono">languages spoken</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="mono">02 / education</span><h2>Education<span>.</span></h2></div>
+    <div class="edu">
+      <article class="edu-card reveal">
+        <span class="mono">Oct 2026 – Jul 2029<br>Coventry, UK</span>
+        <div>
+          <h3>University of Warwick</h3>
+          <p class="deg">BSc Computer Science</p>
+          <ul><li>Relevant modules: Foundations of Finance, Functional Programming, Mathematical Programming</li></ul>
+        </div>
+        <span class="tag now">in progress</span>
+      </article>
+      <article class="edu-card reveal">
+        <span class="mono">Sep 2020 – Jul 2026<br>Brussels, BE</span>
+        <div>
+          <h3>Athénée Ganenou</h3>
+          <p class="deg">CESS, advanced mathematics track</p>
+          <ul><li>Belgian upper-secondary diploma</li><li>Mathematics: 8 hours/week, highest level offered</li></ul>
+          <div class="grades">
+            <span class="grade top">Maths <b>98%</b></span>
+            <span class="grade">Biology <b>89%</b></span>
+            <span class="grade">Chemistry <b>78%</b></span>
+            <span class="grade">Physics <b>77%</b></span>
+          </div>
+        </div>
+        <span class="tag">high school</span>
+      </article>
+      <article class="edu-card reveal">
+        <span class="mono">Sep 2025 – Jun 2026<br>Brussels, BE</span>
+        <div>
+          <h3>Université Libre de Bruxelles</h3>
+          <p class="deg">École polytechnique entrance exam preparation</p>
+          <ul><li>Weekly 4-hour Saturday session of advanced mathematics and problem-solving, alongside the final year of secondary school</li></ul>
+        </div>
+        <span class="tag">prep course</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="mono">03 / work_&amp;_projects</span><h2>Experience <span>&amp;</span> projects</h2></div>
+    <div class="exp reveal d1">
+      <div class="tablist" role="tablist" aria-label="Experience">
+        <span class="indicator" id="indicator"></span>
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">freelance_web</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">robot_maze</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">cansat_belgium</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">python_course</button>
+      </div>
+      <div>
+        <div class="panel on" id="p1" role="tabpanel" aria-labelledby="t1">
+          <h3>Freelance Web Projects <span>· Brussels</span></h3>
+          <div class="when mono"><span>Summer 2026</span><span>9 clients</span></div>
+          <ul>
+            <li>Designed and built websites for 9 local businesses across healthcare, retail, hospitality and trades.</li>
+            <li>Scoped each client's priorities, for example building the sites of medical practices around online appointment booking.</li>
+            <li>Built every site with AI-assisted development tools, delivering quickly while learning web fundamentals.</li>
+          </ul>
+          <div class="clients">
+            <span>Dental practice</span><span>Physiotherapy</span><span>ENT practice</span><span>Bookstore</span><span>Brunch restaurant</span><span>Landscape architect</span><span>Trades company</span>
+          </div>
+        </div>
+        <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
+          <h3>Robot Maze Project <span>· Warwick</span></h3>
+          <div class="when mono"><span>Oct – Dec 2026</span><span>CS118 · Programming for Computer Scientists</span></div>
+          <ul>
+            <li>Term 1 project: programmed a robot in Java to navigate and explore mazes.</li>
+            <li>Optimised its movement strategy and visualised its moves in the terminal.</li>
+            <li>There is a playable tribute to it at the bottom of this page. Try beating the robot.</li>
+          </ul>
+          <div class="chips"><span class="chip">Java</span><span class="chip">Algorithms</span><span class="chip">Optimisation</span></div>
+        </div>
+        <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
+          <h3>CanSat Belgium <span>· National STEM competition</span></h3>
+          <div class="when mono"><span>Sep – Oct 2024</span><span>Team of 4</span></div>
+          <ul>
+            <li>Designed and assembled a can-sized satellite with onboard sensors.</li>
+            <li>Responsible for soldering the satellite's electronic components.</li>
+            <li>Ran tests, sensor calibrations and flight simulations.</li>
+          </ul>
+          <div class="chips"><span class="chip">Electronics</span><span class="chip">Soldering</span><span class="chip">Sensors</span><span class="chip">Teamwork</span></div>
+        </div>
+        <div class="panel" id="p4" role="tabpanel" aria-labelledby="t4">
+          <h3>Python Programming Course <span>· Brussels</span></h3>
+          <div class="when mono"><span>Feb – May 2024</span><span>32 hours</span></div>
+          <ul>
+            <li>8 sessions of 4 hours: data manipulation, basic analysis, algorithmic thinking and problem-solving.</li>
+            <li>Developed small projects and applications in Python.</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Data</span><span class="chip">Algorithms</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="mono">04 / leadership_&amp;_life</span><h2>Leadership <span>&amp;</span> life</h2></div>
+    <div class="lead-grid">
+      <article class="card big reveal">
+        <span class="mono">Sep 2024 – 2026 · Brussels</span>
+        <h3>Habonim Dror, Youth Leader</h3>
+        <ul>
+          <li>Member of the youth movement since 2014</li>
+          <li>Led a group of 20+ children: weekly educational activities and camps abroad</li>
+          <li>Organised an inter-movement sports competition, negotiating sportswear sponsorship</li>
+          <li>Selected two years running as a delegate to international conferences in Hungary, Israel and Belgium</li>
+          <li>Completed intensive youth-leadership training in Tel Aviv (Aug 2025)</li>
+        </ul>
+        <span class="bignum">20+</span>
+      </article>
+      <div class="col5">
+        <article class="card y reveal d1">
+          <span class="mono">Sep 2025 – Jul 2026</span>
+          <h3>Class Representative</h3>
+          <p>Represented my class to teachers and school management at Athénée Ganenou.</p>
+        </article>
+        <article class="card reveal d2 drum" id="drum" title="Click me">
+          <span class="mono">Sep 2024 – Jul 2026 · click me</span>
+          <h3>Drummer, School Band</h3>
+          <p>Keeping the tempo at Athénée Ganenou.</p>
+        </article>
+      </div>
+      <article class="card span4 reveal"><span class="emoji">🏊</span><h3>Competitive swimming</h3><p>Discipline, early mornings and lap counting.</p></article>
+      <article class="card span4 reveal d1"><span class="emoji">⛰️</span><h3>Trail running</h3><p>Long distances, uneven ground, steady pace.</p></article>
+      <article class="card span4 reveal d2"><span class="emoji">🥁</span><h3>Drumming</h3><p>Rhythm, coordination and playing with others.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="mono">05 / skills</span><h2>Skills<span>.</span></h2></div>
+    <div class="skills">
+      <div class="skill reveal">
+        <span class="mono">// code</span>
+        <h3>Programming</h3>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">Data manipulation</span><span class="chip">Algorithms</span><span class="chip">Functional programming</span></div>
+      </div>
+      <div class="skill reveal d1">
+        <span class="mono">// build</span>
+        <h3>Web &amp; AI</h3>
+        <div class="chips"><span class="chip">Website design</span><span class="chip">Client scoping</span><span class="chip">Online booking flows</span><span class="chip">AI-assisted development</span><span class="chip">LLM coding tools</span></div>
+      </div>
+      <div class="skill reveal d2">
+        <span class="mono">// speak</span>
+        <h3>Languages</h3>
+        <div class="lang">
+          <div>French<span class="bar"><i style="--w:100%"></i></span><span class="mono">native</span></div>
+          <div>English<span class="bar"><i style="--w:90%"></i></span><span class="mono">IELTS 7.5</span></div>
+          <div>Hebrew<span class="bar"><i style="--w:85%"></i></span><span class="mono">fluent</span></div>
+          <div>Dutch<span class="bar"><i style="--w:55%"></i></span><span class="mono">intermediate</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="robot">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="mono">06 / play</span><h2>Beat my <span>robot.</span></h2></div>
+    <div class="robot-grid">
+      <div class="robot-text reveal">
+        <p class="lead">In my first term at Warwick, I programmed a robot in Java to navigate and explore mazes.</p>
+        <p>This is a small tribute to that CS118 project. The robot explores on its own, backtracks out of dead ends (in orange) and keeps its current path in yellow until it reaches the goal.</p>
+        <p>Think you can do better? Hit <b>take control</b> and guide it yourself.</p>
+        <ul class="howto mono">
+          <li><b>desktop</b> arrow keys or WASD</li>
+          <li><b>mobile</b> swipe or use the on-screen arrows</li>
+          <li><b>goal</b> reach the orange target</li>
+        </ul>
+      </div>
+  <div class="maze-card reveal d1" id="mazeCard">
+    <div class="maze-head">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <span class="mono">robot_maze.java</span>
+      <span class="mono" id="mode">auto</span>
+    </div>
+    <canvas id="maze" aria-label="A robot exploring a maze. Press Take control to play."></canvas>
+    <div class="pad" id="pad">
+      <button class="u" data-d="0" aria-label="Up">↑</button>
+      <button class="l" data-d="3" aria-label="Left">←</button>
+      <button class="d" data-d="2" aria-label="Down">↓</button>
+      <button class="r" data-d="1" aria-label="Right">→</button>
+    </div>
+    <div class="win" id="win">
+      <strong>SOLVED!</strong>
+      <span class="mono" id="winText"></span>
+      <button class="mbtn" id="again">play again</button>
+    </div>
+    <div class="maze-foot">
+      <span class="mono status" id="status">exploring… steps: 0</span>
+      <button class="mbtn" id="toggle">take control ▸</button>
+    </div>
+  </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="ring"></div>
+  <div class="wrap">
+    <span class="mono">07 / contact</span>
+    <h2 class="reveal">LET'S<br><span>TALK.</span></h2>
+    <p class="sub reveal d1">Open to internships, projects and conversations. The quickest way to reach me is by email.</p>
+    <a class="mail reveal d2" href="mailto:meirovelyah@gmail.com">meirovelyah@gmail.com</a>
+    <div class="socials reveal d3">
+      
+      <a href="https://www.linkedin.com/in/elyah-meirov-0b8a12440/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn
+      </a>
+      <a href="https://github.com/ichusy" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 00-3.6 22.4c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 015.8 0C17 4.9 18 5.2 18 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.5 11.5 0 0012 .5z"/></svg>GitHub
+      </a>
+      <a href="assets/Elyah-Meirov-CV.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>CV (PDF)
+      </a>
+    </div>
+    <footer class="mono">
+      <span>© 2026 Elyah Meirov</span>
+      <span>elyahmeirov.com</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+/* ---------- split hero letters ---------- */
+document.querySelectorAll('[data-split]').forEach((el, li) => {
+  const t = el.textContent; el.textContent = '';
+  [...t].forEach((c, i) => {
+    const s = document.createElement('span'); s.className = 'ch'; s.textContent = c;
+    s.style.animationDelay = (0.15 + li * 0.18 + i * 0.06) + 's';
+    s.setAttribute('aria-hidden', 'true'); el.appendChild(s);
+  });
+});
+
+/* ---------- nav, progress, active link ---------- */
+const nav = document.getElementById('nav'), prog = document.getElementById('progress');
+const navLinks = [...document.querySelectorAll('.links a')];
+const secs = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+function onScroll() {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+  nav.classList.toggle('scrolled', y > 20);
+  let cur = -1;
+  secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+  navLinks.forEach((a, i) => a.classList.toggle('active', i === cur));
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const burger = document.getElementById('burger'), links = document.getElementById('links');
+burger.addEventListener('click', () => {
+  const o = links.classList.toggle('open'); burger.classList.toggle('x', o);
+  burger.setAttribute('aria-expanded', o);
+});
+navLinks.forEach(a => a.addEventListener('click', () => { links.classList.remove('open'); burger.classList.remove('x'); }));
+
+/* ---------- reveal + counters ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(countUp);
+}), { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+function countUp(el) {
+  const end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+    el.textContent = v + suf; if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ---------- tabs ---------- */
+const tabs = [...document.querySelectorAll('.tab')], ind = document.getElementById('indicator');
+function selectTab(tab) {
+  tabs.forEach(t => {
+    const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on', on);
+  });
+  ind.style.top = tab.offsetTop + 'px'; ind.style.height = tab.offsetHeight + 'px';
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(t));
+  t.addEventListener('keydown', e => {
+    const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (k) { e.preventDefault(); const n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); selectTab(n); }
+  });
+});
+addEventListener('load', () => selectTab(tabs.find(t => t.getAttribute('aria-selected') === 'true')));
+addEventListener('resize', () => selectTab(tabs.find(t => t.getAttribute('aria-selected') === 'true')));
+
+/* ---------- drum easter egg ---------- */
+let actx;
+document.getElementById('drum').addEventListener('click', e => {
+  const card = e.currentTarget; card.classList.remove('hit'); void card.offsetWidth; card.classList.add('hit');
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const hits = [0, .12, .24, .3, .36, .48];
+    hits.forEach((d, i) => {
+      const t = actx.currentTime + d, o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(i === hits.length - 1 ? 90 : 180, t);
+      o.frequency.exponentialRampToValueAtTime(50, t + .15);
+      g.gain.setValueAtTime(.6, t); g.gain.exponentialRampToValueAtTime(.001, t + .2);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .22);
+    });
+  } catch (_) {}
+});
+
+/* ---------- maze robot ---------- */
+(() => {
+  const cv = document.getElementById('maze'), ctx = cv.getContext('2d');
+  const statusEl = document.getElementById('status'), modeEl = document.getElementById('mode');
+  const toggle = document.getElementById('toggle'), pad = document.getElementById('pad');
+  const win = document.getElementById('win'), winText = document.getElementById('winText');
+  const C = { wall: '#0E1630', trail: '#FFC53D', dead: '#FFD9BC', robot: '#1D4ED8', goal: '#FF7A1A', bg: '#FFFFFF' };
+  const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], WALL = [1, 2, 4, 8], OPP = [2, 3, 0, 1];
+  let N = 13, cells, size, cell, robot, goal, mode = 'auto', stack, visited, dead, steps, timer, startT, reduced;
+  reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    size = r.width; cv.width = size * dpr; cv.height = size * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); cell = (size - 16) / N; draw();
+  }
+  function gen() {
+    cells = Array.from({ length: N * N }, () => 15);
+    const seen = new Uint8Array(N * N), st = [0]; seen[0] = 1;
+    while (st.length) {
+      const c = st[st.length - 1], x = c % N, y = (c / N) | 0;
+      const opts = [0, 1, 2, 3].filter(d => {
+        const nx = x + DX[d], ny = y + DY[d];
+        return nx >= 0 && ny >= 0 && nx < N && ny < N && !seen[ny * N + nx];
+      });
+      if (!opts.length) { st.pop(); continue; }
+      const d = opts[(Math.random() * opts.length) | 0], n = (y + DY[d]) * N + x + DX[d];
+      cells[c] &= ~WALL[d]; cells[n] &= ~WALL[OPP[d]]; seen[n] = 1; st.push(n);
+    }
+    robot = { x: 0, y: 0, px: 0, py: 0, dir: 1 }; goal = { x: N - 1, y: N - 1 };
+    stack = [0]; visited = new Set([0]); dead = new Set(); steps = 0;
+  }
+  const open = (c, d) => !(cells[c] & WALL[d]);
+
+  function draw() {
+    if (!cells) return;
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, size, size);
+    const o = 8, s = cell;
+    dead.forEach(c => { ctx.fillStyle = C.dead; ctx.fillRect(o + (c % N) * s + s * .2, o + ((c / N) | 0) * s + s * .2, s * .6, s * .6); });
+    // trail
+    if (stack.length > 1) {
+      ctx.strokeStyle = C.trail; ctx.lineWidth = s * .38; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath();
+      stack.forEach((c, i) => { const x = o + (c % N + .5) * s, y = o + (((c / N) | 0) + .5) * s; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      ctx.stroke();
+    }
+    // goal
+    const gx = o + (goal.x + .5) * s, gy = o + (goal.y + .5) * s, pulse = 1 + Math.sin(performance.now() / 250) * .12;
+    ctx.fillStyle = C.goal; ctx.beginPath(); ctx.arc(gx, gy, s * .3 * pulse, 0, 7); ctx.fill();
+    ctx.strokeStyle = C.goal; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(gx, gy, s * .42 * pulse, 0, 7); ctx.stroke();
+    // walls
+    ctx.strokeStyle = C.wall; ctx.lineWidth = Math.max(2, s * .1); ctx.lineCap = 'round'; ctx.beginPath();
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const c = cells[y * N + x], X = o + x * s, Y = o + y * s;
+      if (c & 1) { ctx.moveTo(X, Y); ctx.lineTo(X + s, Y); }
+      if (c & 8) { ctx.moveTo(X, Y); ctx.lineTo(X, Y + s); }
+      if (y === N - 1 && c & 4) { ctx.moveTo(X, Y + s); ctx.lineTo(X + s, Y + s); }
+      if (x === N - 1 && c & 2) { ctx.moveTo(X + s, Y); ctx.lineTo(X + s, Y + s); }
+    }
+    ctx.stroke();
+    // robot
+    const rx = o + (robot.px + .5) * s, ry = o + (robot.py + .5) * s, r = s * .34;
+    ctx.save(); ctx.translate(rx, ry);
+    ctx.fillStyle = C.robot; ctx.beginPath(); ctx.roundRect(-r, -r, r * 2, r * 2, r * .45); ctx.fill();
+    ctx.fillStyle = '#fff'; const ex = DX[robot.dir] * r * .3, ey = DY[robot.dir] * r * .3;
+    ctx.beginPath(); ctx.arc(-r * .38 + ex, -r * .1 + ey, r * .26, 0, 7); ctx.arc(r * .38 + ex, -r * .1 + ey, r * .26, 0, 7); ctx.fill();
+    ctx.fillStyle = C.wall; ctx.beginPath(); ctx.arc(-r * .38 + ex * 1.5, -r * .1 + ey * 1.5, r * .12, 0, 7); ctx.arc(r * .38 + ex * 1.5, -r * .1 + ey * 1.5, r * .12, 0, 7); ctx.fill();
+    ctx.fillStyle = C.trail; ctx.fillRect(-1.5, -r - r * .45, 3, r * .45); ctx.beginPath(); ctx.arc(0, -r - r * .5, r * .16, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+
+  function autoStep() {
+    const c = stack[stack.length - 1], x = c % N, y = (c / N) | 0;
+    if (x === goal.x && y === goal.y) return true;
+    // prefer directions toward the goal, like a smarter CS118 robot
+    const ds = [1, 2, 0, 3].filter(d => open(c, d) && !visited.has((y + DY[d]) * N + x + DX[d]));
+    if (ds.length) {
+      const d = ds[0], n = (y + DY[d]) * N + x + DX[d];
+      visited.add(n); stack.push(n); robot.dir = d;
+    } else {
+      dead.add(stack.pop()); const p = stack[stack.length - 1];
+      const pdx = p % N - x, pdy = ((p / N) | 0) - y; robot.dir = pdx > 0 ? 1 : pdx < 0 ? 3 : pdy > 0 ? 2 : 0;
+    }
+    steps++; return false;
+  }
+
+  let last = 0, tween = 0, from = { x: 0, y: 0 }, pauseUntil = 0, regen = false;
+  function loop(t) {
+    requestAnimationFrame(loop);
+    if (!visibleCard) return;
+    const speed = mode === 'auto' ? 90 : 0;
+    if (mode === 'auto' && regen && t > pauseUntil) { regen = false; gen(); from = { x: 0, y: 0 }; }
+    if (mode === 'auto' && t > pauseUntil && t - last > speed) {
+      last = t;
+      if (autoStep()) { statusEl.textContent = `solved in ${steps} steps ✓`; pauseUntil = t + 1800; regen = true; }
+      else statusEl.textContent = `exploring… steps: ${steps}`;
+      const c = stack[stack.length - 1]; from = { x: robot.px, y: robot.py }; robot.x = c % N; robot.y = (c / N) | 0; tween = t;
+    }
+    const k = reduced ? 1 : Math.min(1, (t - tween) / (mode === 'auto' ? 90 : 110));
+    robot.px = from.x + (robot.x - from.x) * k; robot.py = from.y + (robot.y - from.y) * k;
+    draw();
+  }
+
+  function move(d) {
+    if (mode !== 'play' || win.classList.contains('on')) return;
+    const c = robot.y * N + robot.x; robot.dir = d;
+    if (!open(c, d)) { cv.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${DX[d] * 4 || 3}px)` }, { transform: 'translateX(0)' }], { duration: 160 }); return; }
+    from = { x: robot.px, y: robot.py }; robot.x += DX[d]; robot.y += DY[d]; tween = performance.now();
+    const n = robot.y * N + robot.x;
+    if (stack.length > 1 && stack[stack.length - 2] === n) stack.pop(); else stack.push(n);
+    steps++;
+    if (!startT) startT = performance.now();
+    statusEl.textContent = `your moves: ${steps}`;
+    if (robot.x === goal.x && robot.y === goal.y) {
+      const secs = ((performance.now() - startT) / 1000).toFixed(1);
+      winText.textContent = `${steps} moves · ${secs}s`; win.classList.add('on');
+    }
+  }
+
+  function setMode(m) {
+    mode = m; gen(); startT = 0; regen = false; pauseUntil = 0; win.classList.remove('on');
+    robot.px = robot.py = 0; from = { x: 0, y: 0 };
+    modeEl.textContent = m === 'auto' ? 'auto' : 'you';
+    toggle.textContent = m === 'auto' ? 'take control ▸' : '◂ let the robot play';
+    statusEl.textContent = m === 'auto' ? 'exploring… steps: 0' : 'arrows / WASD / swipe';
+    pad.classList.toggle('on', m === 'play' && matchMedia('(pointer: coarse)').matches);
+    if (m === 'play') cv.focus();
+  }
+  toggle.addEventListener('click', () => setMode(mode === 'auto' ? 'play' : 'auto'));
+  document.getElementById('again').addEventListener('click', () => setMode('play'));
+  pad.querySelectorAll('button').forEach(b => b.addEventListener('click', () => move(+b.dataset.d)));
+  addEventListener('keydown', e => {
+    if (mode !== 'play' || !visibleCard) return;
+    const d = { ArrowUp: 0, w: 0, W: 0, ArrowRight: 1, d: 1, D: 1, ArrowDown: 2, s: 2, S: 2, ArrowLeft: 3, a: 3, A: 3 }[e.key];
+    if (d !== undefined) { e.preventDefault(); move(d); }
+  });
+  let sx, sy;
+  cv.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+  cv.addEventListener('pointerup', e => {
+    if (mode !== 'play' || sx === undefined) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy; sx = undefined;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+    move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0));
+  });
+  cv.tabIndex = 0;
+
+  let visibleCard = true;
+  new IntersectionObserver(es => { visibleCard = es[0].isIntersecting; }).observe(cv);
+  gen(); resize(); addEventListener('resize', resize);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
